@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Successful | MatterLoop</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <a href="/" class="logo">MatterLoop</a>
+    </nav>
+
+    <section class="section">
+
+        <h2>{{ message }}</h2>
+
+        <p>
+            Thank you for using MatterLoop.
+            Your submission has been successfully saved.
+        </p>
+
+        <div class="buttons">
+
+    {% if requirement_id %}
+    <a href="{{ url_for('find_matches', requirement_id=requirement_id) }}">
+        <button>Find Potential Matches</button>
+    </a>
+    {% endif %}
+
+    <a href="/">
+        <button class="secondary">Back to Home</button>
+    </a>
+
+</div>
+
+    </section>
+
+</body>
+</html>

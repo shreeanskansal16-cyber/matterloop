@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post Requirement | MatterLoop</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">MatterLoop</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/materials">Find Materials</a>
+        </div>
+    </nav>
+
+    <section class="section">
+
+        <h2>What Materials Does Your Business Need?</h2>
+
+        <p>Tell us what you're looking for so we can help you find suitable suppliers.</p>
+
+        <form method="POST" action="/requirement">
+
+            <input type="text" name="material_name"
+                   placeholder="Material Needed" required>
+
+            <input type="text" name="category"
+                   placeholder="Material Category" required>
+
+            <input type="number" name="quantity"
+                   placeholder="Required Quantity" min="0.01" step="any" required>
+
+            <input type="text" name="unit"
+                   placeholder="Unit (kg, tonnes, litres)" required>
+
+            <input type="text" name="location"
+                   placeholder="Business Location" required>
+
+            <input type="text" name="budget"
+                   placeholder="Maximum Budget (₹)" required>
+
+            <textarea name="description"
+                      placeholder="Describe the material specifications you need"
+                      required></textarea>
+
+            <button type="submit">Submit Requirement</button>
+
+        </form>
+
+    </section>
+
+</body>
+</html>

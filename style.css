@@ -1,0 +1,312 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f8f5;
+    color: #24352b;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 8%;
+    background-color: white;
+    border-bottom: 1px solid #e8eee9;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #246b45;
+    letter-spacing: -1px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #344b3b;
+    margin-left: 30px;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #246b45;
+}
+
+/* Hero Section */
+
+.hero {
+    text-align: center;
+    padding: 115px 20px 105px;
+    background: linear-gradient(135deg, #edf5ee, #f8faf7);
+}
+
+.hero h1 {
+    font-size: 52px;
+    max-width: 900px;
+    margin: auto;
+    line-height: 1.2;
+    color: #1d4730;
+}
+
+.hero p {
+    max-width: 760px;
+    margin: 28px auto;
+    color: #647469;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Buttons */
+
+.buttons {
+    margin-top: 30px;
+}
+
+.buttons button {
+    padding: 16px 30px;
+    border-radius: 7px;
+    border: 1px solid #246b45;
+    background-color: #246b45;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 8px;
+    transition: 0.2s;
+}
+
+.buttons button:hover {
+    background-color: #194d31;
+}
+
+.buttons button.secondary {
+    background-color: white;
+    color: #246b45;
+}
+
+.buttons button.secondary:hover {
+    background-color: #eaf2eb;
+}
+
+/* Information Sections */
+
+.section {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: white;
+}
+
+.section h2 {
+    font-size: 32px;
+    color: #245c3d;
+    margin-bottom: 22px;
+}
+
+.section p {
+    max-width: 750px;
+    margin: auto;
+    color: #68776d;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Footer */
+
+footer {
+    background-color: #1d4730;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+/* Mobile Screens */
+
+@media (max-width: 600px) {
+
+    nav {
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links a {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 75px 20px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+
+.listing-form {
+    max-width: 600px;
+    margin: 40px auto;
+    text-align: left;
+}
+
+.listing-form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+    color: #245c3d;
+}
+
+.listing-form input,
+.listing-form select,
+.listing-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5e0d7;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+}
+
+.listing-form textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+.listing-form button {
+    margin-top: 25px;
+    padding: 14px 25px;
+    background: #246b45;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Material Listing Form */
+
+.section form {
+    max-width: 600px;
+    margin: 35px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.section form input,
+.section form textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #dce5dd;
+    border-radius: 7px;
+    background: white;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    outline: none;
+}
+
+.section form input:focus,
+.section form textarea:focus {
+    border-color: #246b45;
+}
+
+.section form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.section form button {
+    padding: 16px;
+    border: none;
+    border-radius: 7px;
+    background: #246b45;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.section form button:hover {
+    background: #194d31;
+}
+
+/* Available Material Cards */
+
+.material-list {
+    max-width: 900px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    text-align: left;
+}
+
+.material-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e3ebe4;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.material-card h3 {
+    color: #246b45;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.material-card p {
+    font-size: 15px;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+/* Marketplace Search */
+
+.search-form {
+    max-width: 850px;
+    margin: 35px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px;
+    border: 1px solid #dce5dd;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.search-form button {
+    padding: 14px 25px;
+    background: #246b45;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.clear-link {
+    padding: 14px;
+    color: #246b45;
+    text-decoration: none;
+}

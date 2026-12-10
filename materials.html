@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Materials | MatterLoop</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">MatterLoop</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/list">List Surplus</a>
+        </div>
+    </nav>
+
+    <section class="section">
+
+        <h2>Discover Available Materials</h2>
+
+        <p>
+            Find surplus materials listed by businesses.
+        </p>
+
+        <form method="GET" action="/materials" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search material or category"
+                value="{{ search }}"
+            >
+
+            <input
+                type="text"
+                name="location"
+                placeholder="Enter location"
+                value="{{ location }}"
+            >
+
+            <button type="submit">Search</button>
+
+            <a href="/materials" class="clear-link">Clear Filters</a>
+
+        </form>
+
+        <div class="material-list">
+
+            {% for material in materials %}
+
+            <div class="material-card">
+
+                <h3>{{ material[1] }}</h3>
+
+                <p><strong>Category:</strong> {{ material[2] }}</p>
+
+                <p><strong>Quantity:</strong> {{ material[3] }} {{ material[4] }}</p>
+
+                <p><strong>Location:</strong> {{ material[5] }}</p>
+
+                <p><strong>Expected Price:</strong> ₹{{ material[6] }}</p>
+
+                <p>{{ material[7] }}</p>
+
+            </div>
+
+            {% else %}
+
+            <p>No matching materials found.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</body>
+</html>
