@@ -1,10 +1,26 @@
 
+
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
 
 app = Flask(__name__)
+material_keywords = {
+    "plastic": ["plastic", "pet", "hdpe", "ldpe", "polypropylene", "pp", "pvc"],
+    "paper": ["paper", "cardboard", "carton", "corrugated"],
+    "metal": ["metal", "steel", "iron", "aluminium", "aluminum", "copper"],
+    "textile": ["textile", "fabric", "cotton", "yarn", "cloth"],
+    "wood": ["wood", "timber", "sawdust", "wood chips"],
+    "rubber": ["rubber", "tyre", "tire", "latex"]
+}
+def get_material_group(material_name):
+    material_name = material_name.lower()
 
+    for group, keywords in material_keywords.items():
+        for keyword in keywords:
+            if keyword in material_name:
+                return group
 
+    return None
 
 def create_database():
     connection = sqlite3.connect("matterloop.db")
@@ -179,9 +195,16 @@ def find_matches(requirement_id):
 
     for material in all_materials:
 
+        supplier_group = get_material_group(material[1])
+        buyer_group = get_material_group(requirement[1])
+
         same_material = (
             material[1].strip().lower() == requirement[1].strip().lower()
             or material[2].strip().lower() == requirement[2].strip().lower()
+            or (
+                supplier_group is not None
+                and supplier_group == buyer_group
+            )
         )
 
         enough_quantity = material[3] >= requirement[3]
