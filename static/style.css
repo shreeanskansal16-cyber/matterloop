@@ -819,3 +819,36 @@ textarea:focus {
     }
 
 }
+/* MATTERLOOP OFFICIAL LOGO */
+
+.brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 240px;
+    height: 65px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.footer-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-brand img {
+    width: 250px;
+    height: 75px;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .brand img {
+        width: 200px;
+        height: 55px;
+    }
+}

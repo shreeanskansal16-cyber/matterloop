@@ -18,11 +18,10 @@
     <!-- NAVIGATION -->
     <nav class="main-nav">
 
-        <a href="/" class="brand">
-            <span class="brand-icon">M</span>
-            <span>Matter<span class="brand-accent">Loop</span></span>
-        </a>
-
+       <a href="/" class="brand">
+    <img src="{{ url_for('static', filename='matterloop-logo.png') }}"
+         alt="MatterLoop - Industrial Resource Exchange">
+</a>
         <div class="nav-links">
             <a href="/">Home</a>
             <a href="#about">About Us</a>
@@ -409,12 +408,9 @@
     <footer class="main-footer">
 
         <div class="footer-brand">
-
-            <span class="brand-icon">M</span>
-
-            <span>Matter<span class="brand-accent">Loop</span></span>
-
-        </div>
+    <img src="{{ url_for('static', filename='matterloop-logo.png') }}"
+         alt="MatterLoop">
+</div>
 
         <p>
             Connecting industrial surplus with new possibilities.
