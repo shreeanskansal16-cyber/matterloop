@@ -289,7 +289,8 @@ def materials():
     cursor = connection.cursor()
 
     query = f"""
-        SELECT * FROM materials
+        SELECT id, material_name, category, quantity, unit, location, price, description
+FROM materials
         WHERE (material_name LIKE ? OR category LIKE ?)
         AND location LIKE ?
         AND category LIKE ?
