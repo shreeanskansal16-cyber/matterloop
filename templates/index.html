@@ -8,98 +8,432 @@
 
     <title>MatterLoop | Industrial Resource Exchange</title>
 
+    <meta name="description" content="MatterLoop connects businesses that generate industrial surplus with businesses that can reuse, repurpose or source these materials.">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
-    <nav>
-       <div class="nav-links">
-    <a href="/">Home</a>
-    <a href="#about">About Us</a>
-    <a href="#how">How It Works</a>
-    <a href="/login">Login</a>
-    <a href="/register">Create Account</a>
-    <a href="/dashboard">Dashboard</a>
-</div>
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+
+        <a href="/" class="brand">
+            <span class="brand-icon">M</span>
+            <span>Matter<span class="brand-accent">Loop</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#features">Features</a>
+            <a href="#how">How It Works</a>
+            <a href="/login">Login</a>
+            <a href="/register" class="nav-cta">Get Started</a>
+        </div>
+
     </nav>
 
 
-    <!-- Main Homepage -->
+    <!-- HERO SECTION -->
     <section class="hero">
 
-        <h1>
-            Turning Industrial By-products Into Valuable Resources.
-        </h1>
+        <div class="hero-content">
 
-        <p>
-            MatterLoop is a cross-industry platform that connects
-            manufacturers generating surplus materials with
-            businesses that can reuse or repurpose them.
+            <div class="hero-tag">
+                INDUSTRIAL RESOURCE EXCHANGE PLATFORM
+            </div>
 
-            Discover new material opportunities, reduce disposal
-            and procurement costs, and create value through
-            industrial collaboration.
-        </p>
+            <h1>
+                One industry's surplus.<br>
+                Another industry's <span>resource.</span>
+            </h1>
 
-        
+            <p>
+                MatterLoop is a digital industrial resource exchange
+                platform that connects businesses generating surplus
+                materials with industries that can reuse, repurpose
+                or source them.
 
-<div class="buttons">
+                From discovering available resources to posting
+                procurement requirements and connecting with potential
+                business partners, MatterLoop simplifies the process
+                of turning industrial surplus into new opportunities.
+            </p>
 
-    <a href="/list">
-        <button>List Your Surplus</button>
-    </a>
+            <div class="buttons">
 
-    <a href="/materials">
-        <button class="secondary">Find Materials</button>
-    </a>
+                <a href="/list">
+                    <button>List Surplus Materials →</button>
+                </a>
 
-    <a href="/requirement">
-        <button>Post a Requirement</button>
-    </a>
+                <a href="/materials">
+                    <button class="secondary">Explore Materials</button>
+                </a>
 
-</div>
+            </div>
 
+            <div class="hero-note">
+                Connecting industrial supply with demand.
+            </div>
 
-    </section>
-
-
-    <!-- About Section -->
-    <section class="section" id="about">
-
-        <h2>Rethinking Industrial Waste</h2>
-
-        <p>
-            Materials that are no longer useful to one industry
-            may become valuable resources for another.
-
-            MatterLoop aims to bridge this gap by helping
-            businesses discover opportunities to exchange
-            and reuse industrial by-products.
-        </p>
+        </div>
 
     </section>
 
 
-    <!-- How It Works Section -->
-    <section class="section" id="how">
+    <!-- QUICK ACTIONS -->
+    <section class="quick-actions">
+
+        <a href="/list" class="action-card">
+
+            <div class="action-number">01</div>
+
+            <h3>Have Surplus Materials?</h3>
+
+            <p>
+                List leftover, excess or unused industrial
+                materials for other businesses to discover.
+            </p>
+
+            <span>List a material →</span>
+
+        </a>
+
+
+        <a href="/materials" class="action-card">
+
+            <div class="action-number">02</div>
+
+            <h3>Looking for Materials?</h3>
+
+            <p>
+                Explore available industrial resources and
+                discover potential sourcing opportunities.
+            </p>
+
+            <span>Browse marketplace →</span>
+
+        </a>
+
+
+        <a href="/requirement" class="action-card">
+
+            <div class="action-number">03</div>
+
+            <h3>Have a Requirement?</h3>
+
+            <p>
+                Share your material requirements and connect
+                with potential suppliers.
+            </p>
+
+            <span>Post a requirement →</span>
+
+        </a>
+
+    </section>
+
+
+    <!-- ABOUT MATTERLOOP -->
+    <section class="section about-section" id="about">
+
+        <div class="section-label">WHO WE ARE</div>
+
+        <h2>
+            Creating value from resources<br>
+            that already exist.
+        </h2>
+
+        <p>
+            Every day, businesses across manufacturing and other
+            industrial sectors generate surplus materials as part
+            of their operations. These materials may include textile
+            scraps, excess packaging, plastic offcuts, metal remnants
+            and other reusable by-products.
+        </p>
+
+        <p>
+            While these materials may no longer serve a purpose
+            for the business generating them, they can still hold
+            significant value for another industry.
+        </p>
+
+        <p>
+            MatterLoop is an industrial resource exchange platform
+            designed to bridge this gap. It provides businesses
+            with a common space to list surplus materials, discover
+            available resources, communicate their requirements
+            and connect with potential suppliers or buyers.
+        </p>
+
+        <p>
+            By encouraging cross-industry resource exchange,
+            MatterLoop aims to make industrial materials more
+            accessible, reduce avoidable disposal and procurement
+            costs, and support a more resource-efficient
+            industrial ecosystem.
+        </p>
+
+    </section>
+
+
+    <!-- PLATFORM FEATURES -->
+    <section class="section features-section" id="features">
+
+        <div class="section-label">WHAT THE PLATFORM OFFERS</div>
+
+        <h2>
+            Everything businesses need<br>
+            to exchange resources.
+        </h2>
+
+        <p class="section-intro">
+            MatterLoop brings material discovery, business connections
+            and resource management together in one platform.
+        </p>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">01</div>
+
+                <h3>List Surplus Materials</h3>
+
+                <p>
+                    Businesses can publish their unused or excess
+                    industrial materials by specifying material type,
+                    category, available quantity, location and expected
+                    price. This makes surplus resources discoverable
+                    by potential buyers.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">02</div>
+
+                <h3>Explore the Marketplace</h3>
+
+                <p>
+                    Browse materials listed by other businesses.
+                    Search and filter available resources by material
+                    name, category and location to identify relevant
+                    sourcing opportunities.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">03</div>
+
+                <h3>Post Material Requirements</h3>
+
+                <p>
+                    Businesses can specify the materials they need,
+                    along with quantities, preferred locations and
+                    budget details, helping suppliers discover
+                    potential demand.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">04</div>
+
+                <h3>Discover Material Matches</h3>
+
+                <p>
+                    The platform identifies potential connections
+                    between buyer requirements and available
+                    surplus listings based on material categories
+                    and relevant keywords.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">05</div>
+
+                <h3>Business Enquiries</h3>
+
+                <p>
+                    Interested buyers can send enquiries to suppliers
+                    about listed materials. Suppliers can review
+                    incoming enquiries and explore possible
+                    business collaborations.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">06</div>
+
+                <h3>Business Verification</h3>
+
+                <p>
+                    MatterLoop includes an account verification
+                    process to help establish business credibility
+                    and create a more trustworthy environment
+                    for industrial interactions.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">07</div>
+
+                <h3>Personalised Dashboard</h3>
+
+                <p>
+                    Manage material listings, posted requirements,
+                    sent enquiries and received business enquiries
+                    through a centralised account dashboard.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="section how-section" id="how">
+
+        <div class="section-label">GETTING STARTED</div>
 
         <h2>How MatterLoop Works</h2>
 
-        <p>
-            List surplus materials. Discover potential buyers.
-            Connect with businesses. Give resources a second life.
+        <p class="section-intro">
+            A straightforward process to discover resources
+            and connect with other businesses.
         </p>
+
+
+        <div class="steps-grid">
+
+            <div class="step">
+
+                <span>01</span>
+
+                <h3>Create an Account</h3>
+
+                <p>
+                    Register your business on the MatterLoop platform.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <span>02</span>
+
+                <h3>List or Discover</h3>
+
+                <p>
+                    Publish surplus materials or explore
+                    available marketplace listings.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <span>03</span>
+
+                <h3>Find a Match</h3>
+
+                <p>
+                    Explore potential connections between
+                    available materials and buyer requirements.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <span>04</span>
+
+                <h3>Connect</h3>
+
+                <p>
+                    Send enquiries and explore potential
+                    business opportunities.
+                </p>
+
+            </div>
+
+        </div>
 
     </section>
 
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 MatterLoop. Building a more resource-efficient future.</p>
+    <!-- FINAL CALL TO ACTION -->
+    <section class="final-cta">
+
+        <h2>
+            Make more out of what already exists.
+        </h2>
+
+        <p>
+            Join MatterLoop and explore new possibilities
+            for industrial resource exchange.
+        </p>
+
+        <a href="/register">
+            <button>Create Your Business Account →</button>
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <div class="footer-brand">
+
+            <span class="brand-icon">M</span>
+
+            <span>Matter<span class="brand-accent">Loop</span></span>
+
+        </div>
+
+        <p>
+            Connecting industrial surplus with new possibilities.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="/">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#features">Features</a>
+            <a href="/login">Login</a>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 MatterLoop. All rights reserved.
+        </div>
+
     </footer>
 
 </body>
-
 </html>
