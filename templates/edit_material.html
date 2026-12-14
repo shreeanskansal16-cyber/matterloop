@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Material | MatterLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>Edit Material Listing</h1>
+
+    <form method="POST">
+
+        <label>Material Name</label>
+        <input type="text" name="material_name" value="{{ material[1] }}" required>
+
+        <label>Category</label>
+        <input type="text" name="category" value="{{ material[2] }}" required>
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" value="{{ material[3] }}" required>
+
+        <label>Unit</label>
+        <input type="text" name="unit" value="{{ material[4] }}" required>
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ material[5] }}" required>
+
+        <label>Price</label>
+        <input type="number" name="price" value="{{ material[6] }}" required>
+
+        <label>Description</label>
+        <textarea name="description" required>{{ material[7] }}</textarea>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <br>
+
+    <a href="/my_listings">Back to My Listings</a>
+
+</div>
+
+</body>
+</html>

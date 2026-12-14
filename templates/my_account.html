@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Account | MatterLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h1>My Account</h1>
+
+        <h2>{{ user[1] }}</h2>
+
+        <p><strong>Contact Person:</strong> {{ user[2] }}</p>
+        <p><strong>Email:</strong> {{ user[3] }}</p>
+        <p><strong>Phone:</strong> {{ user[4] }}</p>
+        <p><strong>Location:</strong> {{ user[5] }}</p>
+        <p><strong>Verification Status:</strong> {{ user[6] }}</p>
+        {% if user[6] == "Unverified" %}
+    <form action="/request_verification" method="POST">
+        <button type="submit">Request Verification</button>
+    </form>
+{% elif user[6] == "Pending Review" %}
+    <p>Your verification request is awaiting review.</p>
+{% elif user[6] == "Verified" %}
+    <p>Your business has been verified.</p>
+{% endif %}
+
+        <hr>
+
+        <h3>My Activity</h3>
+
+        <p><strong>My Material Listings:</strong> {{ material_count }}</p>
+
+        <p><strong>My Requirements:</strong> {{ requirement_count }}</p>
+
+        <br>
+
+        <a href="/dashboard">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

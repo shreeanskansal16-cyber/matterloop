@@ -5,9 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Find Materials | MatterLoop</title>
-
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
@@ -15,20 +13,17 @@
 
     <nav>
         <div class="logo">MatterLoop</div>
-
         <div class="nav-links">
             <a href="/">Home</a>
             <a href="/list">List Surplus</a>
+            <a href="/dashboard">Dashboard</a>
         </div>
     </nav>
 
     <section class="section">
 
         <h2>Discover Available Materials</h2>
-
-        <p>
-            Find surplus materials listed by businesses.
-        </p>
+        <p>Find surplus materials listed by businesses.</p>
 
         <form method="GET" action="/materials" class="search-form">
 
@@ -46,8 +41,23 @@
                 value="{{ location }}"
             >
 
-            <button type="submit">Search</button>
+            <select name="category">
+                <option value="">All Categories</option>
+                <option value="Plastic" {% if category == "Plastic" %}selected{% endif %}>Plastic</option>
+                <option value="Paper" {% if category == "Paper" %}selected{% endif %}>Paper</option>
+                <option value="Metal" {% if category == "Metal" %}selected{% endif %}>Metal</option>
+                <option value="Textile" {% if category == "Textile" %}selected{% endif %}>Textile</option>
+                <option value="Wood" {% if category == "Wood" %}selected{% endif %}>Wood</option>
+                <option value="Rubber" {% if category == "Rubber" %}selected{% endif %}>Rubber</option>
+            </select>
 
+            <select name="sort">
+                <option value="newest" {% if sort == "newest" %}selected{% endif %}>Newest Listings</option>
+                <option value="price_low" {% if sort == "price_low" %}selected{% endif %}>Lowest Price</option>
+                <option value="quantity_high" {% if sort == "quantity_high" %}selected{% endif %}>Highest Quantity</option>
+            </select>
+
+            <button type="submit">Search</button>
             <a href="/materials" class="clear-link">Clear Filters</a>
 
         </form>
@@ -59,16 +69,19 @@
             <div class="material-card">
 
                 <h3>{{ material[1] }}</h3>
-
+                <a href="{{ url_for('material_details', material_id=material[0]) }}">
+    View Full Details
+</a>
                 <p><strong>Category:</strong> {{ material[2] }}</p>
-
                 <p><strong>Quantity:</strong> {{ material[3] }} {{ material[4] }}</p>
-
                 <p><strong>Location:</strong> {{ material[5] }}</p>
-
                 <p><strong>Expected Price:</strong> ₹{{ material[6] }}</p>
-
                 <p>{{ material[7] }}</p>
+
+                <form action="{{ url_for('express_interest', material_id=material[0]) }}" method="POST">
+                    <textarea name="message" placeholder="Write a message to the supplier (optional)"></textarea>
+                    <button type="submit">I'm Interested</button>
+                </form>
 
             </div>
 

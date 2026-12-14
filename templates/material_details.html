@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Details | MatterLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">MatterLoop</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/materials">Marketplace</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="section">
+
+        <div class="material-card">
+
+            <h1>{{ material[2] }}</h1>
+
+            <p><strong>Category:</strong> {{ material[3] }}</p>
+            <p><strong>Available Quantity:</strong> {{ material[4] }} {{ material[5] }}</p>
+            <p><strong>Location:</strong> {{ material[6] }}</p>
+            <p><strong>Expected Price:</strong> ₹{{ material[7] }}</p>
+
+            <h3>Description</h3>
+            <p>{{ material[8] }}</p>
+
+            <hr>
+
+            <h2>Supplier Information</h2>
+
+            <p>
+                <strong>Business:</strong>
+                <a href="{{ url_for('supplier_profile', supplier_id=material[1]) }}">
+                    {{ material[9] }}
+                </a>
+            </p>
+
+            <p><strong>Contact Person:</strong> {{ material[10] }}</p>
+            <p><strong>Email:</strong> {{ material[11] }}</p>
+            <p><strong>Phone:</strong> {{ material[12] }}</p>
+
+            <h3>Express Your Interest</h3>
+
+            <form action="{{ url_for('express_interest', material_id=material[0]) }}" method="POST">
+
+                <textarea
+                    name="message"
+                    placeholder="Introduce your business and explain your interest..."
+                ></textarea>
+
+                <button type="submit">I'm Interested</button>
+
+            </form>
+
+            <br>
+            <a href="/materials">Back to Marketplace</a>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

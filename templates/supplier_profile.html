@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Profile | MatterLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">MatterLoop</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/materials">Marketplace</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="section">
+
+        <h1>{{ supplier[1] }}</h1>
+
+        <div class="material-card">
+
+            <h2>Business Information</h2>
+
+            <p><strong>Contact Person:</strong> {{ supplier[2] }}</p>
+            <p><strong>Location:</strong> {{ supplier[3] }}</p>
+            <p><strong>Active Listings:</strong> {{ materials|length }}</p>
+
+        </div>
+
+        <h2>Materials Listed by This Supplier</h2>
+
+        <div class="material-list">
+
+            {% for material in materials %}
+
+            <div class="material-card">
+
+                <h3>{{ material[1] }}</h3>
+
+                <p><strong>Category:</strong> {{ material[2] }}</p>
+                <p><strong>Quantity:</strong> {{ material[3] }} {{ material[4] }}</p>
+                <p><strong>Location:</strong> {{ material[5] }}</p>
+                <p><strong>Expected Price:</strong> ₹{{ material[6] }}</p>
+                <p>{{ material[7] }}</p>
+
+                <a href="{{ url_for('material_details', material_id=material[0]) }}">
+                    View Details
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <p>This supplier has no active listings.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <br>
+        <a href="/materials">Back to Marketplace</a>
+
+    </section>
+
+</body>
+</html>

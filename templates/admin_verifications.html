@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Business Verification | MatterLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>Business Verification Requests</h1>
+
+        {% if businesses %}
+            {% for business in businesses %}
+
+                <div class="card">
+                    <h2>{{ business[1] }}</h2>
+
+                    <p><strong>Contact:</strong> {{ business[2] }}</p>
+                    <p><strong>Email:</strong> {{ business[3] }}</p>
+                    <p><strong>Phone:</strong> {{ business[4] }}</p>
+                    <p><strong>Location:</strong> {{ business[5] }}</p>
+
+                    <form action="/admin/update_verification/{{ business[0] }}" method="POST">
+                        <button type="submit" name="status" value="Verified">
+                            Approve
+                        </button>
+
+                        <button type="submit" name="status" value="Rejected">
+                            Reject
+                        </button>
+                    </form>
+                </div>
+
+            {% endfor %}
+        {% else %}
+            <p>No pending verification requests.</p>
+        {% endif %}
+
+        <br>
+        <a href="/admin/logout">Admin Logout</a>
+    </div>
+
+</body>
+</html>

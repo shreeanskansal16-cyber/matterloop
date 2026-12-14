@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | MatterLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h1>Welcome to MatterLoop!</h1>
+
+        <h2>{{ session["business_name"] }}</h2>
+
+        <p>Your business account is ready.</p>
+        <a href="/my_account">My Account</a>
+        
+        <br><br>
+        <a href="/my_listings">My Listings</a>
+
+        <br><br>
+<a href="/my_requirements">My Requirements</a>
+
+<br><br>
+<a href="/my_sent_enquiries">My Sent Enquiries</a>
+
+<br><br>
+<p>
+    <strong>Enquiry Updates:</strong>
+    {{ response_count }} new responses
+</p>
+        
+        <br><br>
+        <a href="/supplier_enquiries">Incoming Enquiries</a>
+
+        <br><br>
+        <a href="/materials">Explore Materials</a>
+
+        <br><br>
+
+        <a href="/list">List a Material</a>
+
+        <br><br>
+
+        <a href="/requirement">Post a Requirement</a>
+
+        <br><br>
+
+        <a href="/logout">Logout</a>
+    </div>
+
+</body>
+</html>

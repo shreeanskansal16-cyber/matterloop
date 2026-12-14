@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login | MatterLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>Admin Login</h1>
+        <p>Restricted access for MatterLoop administrators.</p>
+
+        <form method="POST">
+            <label>Admin Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <br>
+        <a href="/">Back to Home</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Sent Enquiries | MatterLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>My Sent Enquiries</h1>
+    <p>Track the enquiries you have sent to suppliers.</p>
+
+    {% if enquiries %}
+
+        {% for enquiry in enquiries %}
+
+            <div class="card">
+
+                <h2>{{ enquiry[0] }}</h2>
+
+                <p><strong>Supplier Business:</strong> {{ enquiry[1] }}</p>
+
+                <p><strong>Your Message:</strong> {{ enquiry[2] or "No message provided" }}</p>
+
+                <p><strong>Status:</strong> {{ enquiry[3] }}</p>
+
+                <p><strong>Date:</strong> {{ enquiry[4] }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You haven't sent any enquiries yet.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

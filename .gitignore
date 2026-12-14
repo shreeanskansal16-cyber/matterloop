@@ -1,0 +1,6 @@
+.env
+matterloop.db
+__pycache__/
+*.pyc
+venv/
+.venv/

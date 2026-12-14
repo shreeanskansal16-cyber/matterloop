@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supplier Enquiries | MatterLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Incoming Enquiries</h1>
+    <p>Businesses interested in your materials will appear here.</p>
+
+    {% if enquiries %}
+
+        {% for enquiry in enquiries %}
+
+            <div class="card">
+
+                <h2>{{ enquiry[1] }}</h2>
+
+                <p><strong>Interested Business:</strong> {{ enquiry[2] }}</p>
+
+                <p><strong>Contact Person:</strong> {{ enquiry[3] }}</p>
+
+                <p><strong>Email:</strong> {{ enquiry[4] }}</p>
+
+                <p><strong>Phone:</strong> {{ enquiry[5] }}</p>
+
+                <p><strong>Message:</strong> {{ enquiry[6] or "No message provided" }}</p>
+
+                <p><strong>Status:</strong> {{ enquiry[7] }}</p>
+                <form action="{{ url_for('update_interest', interest_id=enquiry[0]) }}" method="POST">
+
+    <button type="submit" name="status" value="Accepted">
+        Accept Enquiry
+    </button>
+
+    <button type="submit" name="status" value="Rejected" class="secondary">
+        Reject Enquiry
+    </button>
+
+</form>
+
+                <p><strong>Date:</strong> {{ enquiry[8] }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You haven't received any enquiries yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/dashboard">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

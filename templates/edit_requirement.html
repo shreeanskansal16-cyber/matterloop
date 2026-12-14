@@ -1,0 +1,54 @@
+@app.route("/edit_requirement/<int:requirement_id>", methods=["GET", "POST"])
+def edit_requirement(requirement_id):
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    connection = sqlite3.connect("matterloop.db")
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT id, material_name, category, quantity,
+               unit, location, budget, description
+        FROM requirements
+        WHERE id = ? AND user_id = ?
+    """, (requirement_id, session["user_id"]))
+
+    requirement = cursor.fetchone()
+
+    if requirement is None:
+        connection.close()
+        return "Requirement not found."
+
+    if request.method == "POST":
+
+        material_name = request.form["material_name"]
+        category = request.form["category"]
+        quantity = request.form["quantity"]
+        unit = request.form["unit"]
+        location = request.form["location"]
+        budget = request.form["budget"]
+        description = request.form["description"]
+
+        cursor.execute("""
+            UPDATE requirements
+            SET material_name = ?, category = ?, quantity = ?,
+                unit = ?, location = ?, budget = ?, description = ?
+            WHERE id = ? AND user_id = ?
+        """, (
+            material_name, category, quantity, unit,
+            location, budget, description,
+            requirement_id, session["user_id"]
+        ))
+
+        connection.commit()
+        connection.close()
+
+        return redirect(url_for("my_requirements"))
+
+    connection.close()
+
+    return render_template(
+        "edit_requirement.html",
+        requirement=requirement
+    )
