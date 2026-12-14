@@ -269,6 +269,7 @@ def list_material():
 
     return render_template("list_material.html")
 
+
 @app.route("/materials")
 def materials():
 
@@ -287,7 +288,7 @@ def materials():
     connection = get_db_connection()
     cursor = connection.cursor()
 
-    query = """
+    query = f"""
         SELECT * FROM materials
         WHERE (material_name LIKE ? OR category LIKE ?)
         AND location LIKE ?
