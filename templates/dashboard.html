@@ -6,9 +6,24 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
+
 <body>
 
+    <nav class="main-nav">
+        <a href="/" class="brand">
+            <img src="{{ url_for('static', filename='matterloop-logo.png') }}"
+                 alt="MatterLoop">
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/materials">Marketplace</a>
+            <a href="/logout" class="nav-cta">Logout</a>
+        </div>
+    </nav>
+
     <div class="form-container">
+
         <h1>Welcome to MatterLoop!</h1>
 
         <h2>{{ session["business_name"] }}</h2>

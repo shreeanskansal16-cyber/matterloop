@@ -11,14 +11,24 @@
 
 <body>
 
-    <nav>
-        <div class="logo">MatterLoop</div>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/list">List Surplus</a>
+    <nav class="main-nav">
+    <a href="/" class="brand">
+        <img src="{{ url_for('static', filename='matterloop-logo.png') }}" alt="MatterLoop">
+    </a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        {% if session.get('user_id') %}
             <a href="/dashboard">Dashboard</a>
-        </div>
-    </nav>
+            <a href="/list">List Material</a>
+            <a href="/requirement">Post Requirement</a>
+            <a href="/logout" class="nav-cta">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Get Started</a>
+        {% endif %}
+    </div>
+</nav>
 
     <section class="section">
 
