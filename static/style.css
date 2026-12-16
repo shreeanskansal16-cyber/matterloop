@@ -852,3 +852,13 @@ textarea:focus {
         height: 55px;
     }
 }
+
+.login-error {
+    background: #FDECEC;
+    color: #B42318;
+    border: 1px solid #F5B5B5;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 14px;
+}

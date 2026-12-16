@@ -574,8 +574,12 @@ def register():
     return render_template("register.html")
 
 
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
+
+    error = None
+    email = ""
 
     if request.method == "POST":
 
@@ -598,9 +602,10 @@ def login():
 
             return redirect(url_for("dashboard"))
 
-        return "Invalid email or password. Please try again."
+        error = "Invalid email or password. Please try again."
 
-    return render_template("login.html")
+    return render_template("login.html", error=error, email=email)
+
 
 @app.route("/my_listings")
 def my_listings():
