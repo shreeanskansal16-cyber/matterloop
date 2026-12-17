@@ -77,6 +77,16 @@
             {% for material in materials %}
 
             <div class="material-card">
+            {% if material[8] %}
+    {% set image_list = material[8] %}
+    {% if image_list %}
+        <div class="material-images">
+            {% for image_url in image_list %}
+                <img src="{{ image_url }}" alt="{{ material[1] }}" loading="lazy">
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endif %}
 
                 <h3>{{ material[1] }}</h3>
                 <a href="{{ url_for('material_details', material_id=material[0]) }}">

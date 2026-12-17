@@ -1,7 +1,11 @@
+from multiprocessing.dummy import connection
 import os
 from dotenv import load_dotenv
 from flask import Flask, render_template, request, redirect, url_for, session
 import sqlite3
+import cloudinary
+import cloudinary.uploader
+import json
 import psycopg
 load_dotenv()
 class DatabaseCursor:
@@ -48,6 +52,15 @@ def get_db_connection():
     connection = sqlite3.connect("matterloop.db")
     return DatabaseConnection(connection, False)
 app = Flask(__name__)
+app.jinja_env.filters["from_json"] = json.loads
+cloudinary.config(
+    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.getenv("CLOUDINARY_API_KEY"),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET")
+)
+print("Cloud name:", bool(os.getenv("CLOUDINARY_CLOUD_NAME")))
+print("API key:", bool(os.getenv("CLOUDINARY_API_KEY")))
+print("API secret:", bool(os.getenv("CLOUDINARY_API_SECRET")))
 app.config["ADMIN_PASSWORD"] = os.environ.get("ADMIN_PASSWORD")
 app.secret_key = os.environ.get(
     "SECRET_KEY",
@@ -137,6 +150,9 @@ def create_database():
             ADD COLUMN IF NOT EXISTS user_id INTEGER
         """)
 
+
+        
+
         cursor.execute("""
             ALTER TABLE requirements
             ADD COLUMN IF NOT EXISTS user_id INTEGER
@@ -201,18 +217,40 @@ def create_database():
             )
         """)
 
+        # Add image_urls column to existing materials table
         cursor.execute("PRAGMA table_info(materials)")
         columns = [column[1] for column in cursor.fetchall()]
-        if "user_id" not in columns:
-            cursor.execute("ALTER TABLE materials ADD COLUMN user_id INTEGER")
 
+        if "image_urls" not in columns:
+            cursor.execute("""
+                ALTER TABLE materials
+                ADD COLUMN image_urls TEXT
+            """)
+
+        # Check user_id column
+        cursor.execute("PRAGMA table_info(materials)")
+        columns = [column[1] for column in cursor.fetchall()]
+
+        if "user_id" not in columns:
+            cursor.execute("""
+                ALTER TABLE materials
+                ADD COLUMN user_id INTEGER
+            """)
+
+        # Check requirements user_id
         cursor.execute("PRAGMA table_info(requirements)")
         columns = [column[1] for column in cursor.fetchall()]
-        if "user_id" not in columns:
-            cursor.execute("ALTER TABLE requirements ADD COLUMN user_id INTEGER")
 
+        if "user_id" not in columns:
+            cursor.execute("""
+                ALTER TABLE requirements
+                ADD COLUMN user_id INTEGER
+            """)
+
+        # Check users verification_status
         cursor.execute("PRAGMA table_info(users)")
         columns = [column[1] for column in cursor.fetchall()]
+
         if "verification_status" not in columns:
             cursor.execute("""
                 ALTER TABLE users
@@ -220,8 +258,7 @@ def create_database():
             """)
 
     connection.commit()
-    connection.close()
-
+    connection.close()    
 
 
 
@@ -246,6 +283,59 @@ def list_material():
         price = request.form["price"]
         description = request.form["description"]
 
+        images = [
+            image for image in request.files.getlist("images")
+            if image and image.filename
+        ]
+
+        # Validate number of images
+        if len(images) > 10:
+            return "Maximum 10 images are allowed."
+
+        allowed_extensions = {"jpg", "jpeg", "png", "webp"}
+
+        # Validate image formats and sizes
+        for image in images:
+            extension = image.filename.rsplit(".", 1)[-1].lower()
+
+            if "." not in image.filename or extension not in allowed_extensions:
+                return "Only JPG, JPEG, PNG and WEBP images are allowed."
+
+            image.seek(0, 2)
+            file_size = image.tell()
+            image.seek(0)
+
+            if file_size > 5 * 1024 * 1024:
+                return "Each image must be smaller than 5 MB."
+
+        # Upload images to Cloudinary
+        image_urls = []
+
+        try:
+            for image in images:
+                print("Starting Cloudinary upload...")
+
+                result = cloudinary.uploader.upload(
+                    image,
+                    folder="matterloop/materials",
+                    resource_type="image",
+                    transformation=[
+                        {
+                            "width": 1200,
+                            "height": 1200,
+                            "crop": "limit",
+                            "quality": "auto",
+                            "fetch_format": "auto"
+                        }
+                    ]
+                )
+
+                print("Upload successful:", bool(result.get("secure_url")))
+                image_urls.append(result["secure_url"])
+
+        except Exception as e:
+            print("Cloudinary upload error:", repr(e))
+            return "Image upload failed. Please try again."
         user_id = session["user_id"]
 
         connection = get_db_connection()
@@ -254,10 +344,13 @@ def list_material():
         cursor.execute("""
             INSERT INTO materials
             (material_name, category, quantity, unit,
-             location, price, description, user_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        """, (material_name, category, quantity, unit,
-              location, price, description, user_id))
+             location, price, description, user_id, image_urls)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            material_name, category, quantity, unit,
+            location, price, description, user_id,
+            json.dumps(image_urls)
+        ))
 
         connection.commit()
         connection.close()
@@ -289,8 +382,9 @@ def materials():
     cursor = connection.cursor()
 
     query = f"""
-        SELECT id, material_name, category, quantity, unit, location, price, description
-FROM materials
+        SELECT id, material_name, category, quantity,
+               unit, location, price, description, image_urls
+        FROM materials
         WHERE (material_name LIKE ? OR category LIKE ?)
         AND location LIKE ?
         AND category LIKE ?
@@ -305,17 +399,32 @@ FROM materials
     ))
 
     all_materials = cursor.fetchall()
-
     connection.close()
+
+    materials_list = []
+
+    for material in all_materials:
+        material = list(material)
+
+        if material[8]:
+            try:
+                material[8] = json.loads(material[8])
+            except (json.JSONDecodeError, TypeError):
+                material[8] = []
+        else:
+            material[8] = []
+
+        materials_list.append(material)
 
     return render_template(
         "materials.html",
-        materials=all_materials,
+        materials=materials_list,
         search=search,
         location=location,
         category=category,
         sort=sort
     )
+
 
 @app.route("/material/<int:material_id>")
 def material_details(material_id):
@@ -340,7 +449,8 @@ def material_details(material_id):
             users.business_name,
             users.contact_name,
             users.email,
-            users.phone
+            users.phone,
+            materials.image_urls
         FROM materials
         JOIN users ON materials.user_id = users.id
         WHERE materials.id = ?
@@ -353,10 +463,21 @@ def material_details(material_id):
     if material is None:
         return "Material not found."
 
+    material = list(material)
+
+    if material[13]:
+        try:
+            material[13] = json.loads(material[13])
+        except (json.JSONDecodeError, TypeError):
+            material[13] = []
+    else:
+        material[13] = []
+
     return render_template(
         "material_details.html",
         material=material
     )
+
 @app.route("/supplier/<int:supplier_id>")
 def supplier_profile(supplier_id):
 

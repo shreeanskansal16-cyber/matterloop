@@ -7,12 +7,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Material Details | MatterLoop</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .gallery {
+            margin: 25px 0;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 400px;
+            object-fit: contain;
+            background: #f4f7f6;
+            border-radius: 12px;
+        }
+
+        .thumbnail-list {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .thumbnail {
+            width: 85px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .thumbnail.active {
+            border-color: #16866a;
+        }
+
+        @media (max-width: 600px) {
+            .main-image {
+                height: 260px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <nav>
-        <div class="logo">MatterLoop</div>
+    <nav class="main-nav">
+        <a href="/" class="brand">
+            <img src="{{ url_for('static', filename='matterloop-logo.png') }}"
+                 alt="MatterLoop">
+        </a>
+
         <div class="nav-links">
             <a href="/">Home</a>
             <a href="/materials">Marketplace</a>
@@ -23,6 +67,32 @@
     <section class="section">
 
         <div class="material-card">
+
+            {% if material[13] %}
+            <div class="gallery">
+
+                <img
+                    id="mainMaterialImage"
+                    class="main-image"
+                    src="{{ material[13][0] }}"
+                    alt="{{ material[2] }}"
+                >
+
+                <div class="thumbnail-list">
+
+                    {% for image_url in material[13] %}
+                    <img
+                        src="{{ image_url }}"
+                        class="thumbnail {% if loop.first %}active{% endif %}"
+                        alt="Material photo {{ loop.index }}"
+                        onclick="changeMainImage(this)"
+                    >
+                    {% endfor %}
+
+                </div>
+
+            </div>
+            {% endif %}
 
             <h1>{{ material[2] }}</h1>
 
@@ -51,7 +121,8 @@
 
             <h3>Express Your Interest</h3>
 
-            <form action="{{ url_for('express_interest', material_id=material[0]) }}" method="POST">
+            <form action="{{ url_for('express_interest', material_id=material[0]) }}"
+                  method="POST">
 
                 <textarea
                     name="message"
@@ -68,6 +139,18 @@
         </div>
 
     </section>
+
+    <script>
+        function changeMainImage(thumbnail) {
+            document.getElementById("mainMaterialImage").src = thumbnail.src;
+
+            document.querySelectorAll(".thumbnail").forEach(function(image) {
+                image.classList.remove("active");
+            });
+
+            thumbnail.classList.add("active");
+        }
+    </script>
 
 </body>
 </html>

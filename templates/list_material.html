@@ -39,7 +39,7 @@
         <p>Tell us about the material your business has available.</p>
 
         
-<form method="POST" action="/list">
+<form method="POST" action="/list" enctype="multipart/form-data">
 
     <input type="text" name="material_name"
            placeholder="Material Name" required>
@@ -62,6 +62,148 @@
     <textarea name="description"
               placeholder="Describe the material, condition and composition"
               required></textarea>
+
+<label for="images">Upload Material Photos (Maximum 10)</label>
+
+<input
+    type="file"
+    id="images"
+    name="images"
+    accept="image/jpeg,image/png,image/webp"
+    multiple
+>
+
+<p>Upload up to 10 JPG, PNG or WEBP images. Maximum 5 MB each.</p>
+
+<div id="image-preview" class="image-preview"></div>
+
+<style>
+.image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.preview-item {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+
+button.remove-image {
+    position: absolute !important;
+    top: 5px !important;
+    right: 5px !important;
+    width: 30px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    background: red !important;
+    color: white !important;
+    border: 2px solid white !important;
+    border-radius: 50% !important;
+    font-size: 22px !important;
+    font-weight: bold !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 9999 !important;
+    cursor: pointer !important;
+}
+
+</style>
+
+<script>
+const imageInput = document.getElementById("images");
+const preview = document.getElementById("image-preview");
+
+let selectedFiles = [];
+let imageURLs = [];
+
+imageInput.addEventListener("change", function () {
+    const newFiles = Array.from(this.files);
+
+    for (let file of newFiles) {
+        if (selectedFiles.length >= 10) {
+            alert("You can upload a maximum of 10 photos.");
+            break;
+        }
+
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+            alert("Only JPG, PNG and WEBP images are allowed.");
+            continue;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert(file.name + " is larger than 5 MB.");
+            continue;
+        }
+
+        selectedFiles.push(file);
+    }
+
+    updateInput();
+    displayImages();
+});
+
+function updateInput() {
+    const dataTransfer = new DataTransfer();
+
+    selectedFiles.forEach(file => {
+        dataTransfer.items.add(file);
+    });
+
+    imageInput.files = dataTransfer.files;
+}
+
+function displayImages() {
+    imageURLs.forEach(url => URL.revokeObjectURL(url));
+    imageURLs = [];
+
+    preview.innerHTML = "";
+
+    selectedFiles.forEach((file, index) => {
+        const url = URL.createObjectURL(file);
+        imageURLs.push(url);
+
+        const item = document.createElement("div");
+        item.className = "preview-item";
+
+        const img = document.createElement("img");
+        img.src = url;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-image";
+        removeButton.textContent = "×";
+        removeButton.style.display = "block";
+        removeButton.style.visibility = "visible";
+        removeButton.style.opacity = "1";
+        removeButton.style.backgroundColor = "red";
+        removeButton.style.color = "white";
+        removeButton.title = "Remove photo";
+
+        removeButton.addEventListener("click", function () {
+            selectedFiles.splice(index, 1);
+            updateInput();
+            displayImages();
+        });
+
+        item.appendChild(img);
+        item.appendChild(removeButton);
+        preview.appendChild(item);
+    });
+}
+</script>
 
     <button type="submit">Submit Material</button>
 
