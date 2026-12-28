@@ -1243,13 +1243,14 @@ def admin_verifications():
         "admin_verifications.html",
         businesses=businesses
     )
+
 @app.route("/admin/update_verification/<int:user_id>", methods=["POST"])
 def update_verification(user_id):
 
     if not session.get("is_admin"):
         return redirect(url_for("admin_login"))
 
-    status = request.form["status"]
+    status = request.form.get("status", "").strip()
 
     if status not in ["Verified", "Rejected"]:
         return "Invalid status."
@@ -1257,16 +1258,47 @@ def update_verification(user_id):
     connection = get_db_connection()
     cursor = connection.cursor()
 
+    # Update only businesses awaiting review
     cursor.execute("""
         UPDATE users
         SET verification_status = ?
-        WHERE id = ? AND verification_status = 'Pending Review'
+        WHERE id = ?
+        AND verification_status = 'Pending Review'
     """, (status, user_id))
+
+    if cursor.rowcount == 0:
+        connection.close()
+        return redirect(url_for("admin_verifications"))
+
+    # Notify the business owner
+    if status == "Verified":
+        notification_title = "Business verification approved"
+        notification_message = (
+            "Congratulations! Your business has been successfully verified "
+            "on MatterLoop."
+        )
+    else:
+        notification_title = "Business verification rejected"
+        notification_message = (
+            "Your business verification request was rejected. "
+            "Please contact MatterLoop support for further information."
+        )
+
+    cursor.execute("""
+        INSERT INTO notifications
+        (user_id, interest_id, title, message)
+        VALUES (?, NULL, ?, ?)
+    """, (
+        user_id,
+        notification_title,
+        notification_message
+    ))
 
     connection.commit()
     connection.close()
 
     return redirect(url_for("admin_verifications"))
+
 @app.route("/admin/logout")
 def admin_logout():
 
@@ -2342,6 +2374,7 @@ def api_mark_notification_read(notification_id):
         "success": True,
         "message": "Notification marked as read."
     })
+
 @app.route("/api/enquiries/<int:enquiry_id>/status", methods=["PUT"])
 def api_update_enquiry_status(enquiry_id):
     auth_header = request.headers.get("Authorization", "")
@@ -2355,7 +2388,13 @@ def api_update_enquiry_status(enquiry_id):
         return jsonify({"error": "Invalid or expired login"}), 401
 
     data = request.get_json() or {}
-    new_status = data.get("status", "").strip().capitalize()
+    requested_status = data.get("status")
+
+    new_status = (
+        requested_status.strip().capitalize()
+        if isinstance(requested_status, str)
+        else ""
+    )
 
     if new_status not in ["Accepted", "Rejected"]:
         return jsonify({
@@ -2366,7 +2405,7 @@ def api_update_enquiry_status(enquiry_id):
     cursor = conn.cursor()
 
     cursor.execute("""
-        SELECT buyer_id
+        SELECT buyer_id, status
         FROM interests
         WHERE id = ? AND supplier_id = ?
     """, (enquiry_id, supplier_id))
@@ -2378,12 +2417,29 @@ def api_update_enquiry_status(enquiry_id):
         return jsonify({"error": "Enquiry not found"}), 404
 
     buyer_id = enquiry[0]
+    current_status = enquiry[1]
 
+    if current_status != "Pending":
+        conn.close()
+        return jsonify({
+            "error": "This enquiry has already been responded to.",
+            "enquiry_status": current_status
+        }), 409
+
+    # Only update enquiries that are still Pending
     cursor.execute("""
         UPDATE interests
         SET status = ?
-        WHERE id = ? AND supplier_id = ?
+        WHERE id = ?
+        AND supplier_id = ?
+        AND status = 'Pending'
     """, (new_status, enquiry_id, supplier_id))
+
+    if cursor.rowcount == 0:
+        conn.close()
+        return jsonify({
+            "error": "This enquiry has already been responded to."
+        }), 409
 
     notification_title = f"Enquiry {new_status.lower()}"
     notification_message = (
@@ -2409,5 +2465,6 @@ def api_update_enquiry_status(enquiry_id):
         "message": f"Enquiry {new_status.lower()} successfully",
         "enquiry_status": new_status
     }), 200
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
