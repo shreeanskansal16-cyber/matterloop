@@ -62,9 +62,12 @@ cloudinary.config(
     api_secret=os.getenv("CLOUDINARY_API_SECRET"),
     secure=True
 )
-print("Cloud name:", bool(os.getenv("CLOUDINARY_CLOUD_NAME")))
-print("API key:", bool(os.getenv("CLOUDINARY_API_KEY")))
-print("API secret:", bool(os.getenv("CLOUDINARY_API_SECRET")))
+cloudinary.config(
+    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME", "").strip(),
+    api_key=os.getenv("CLOUDINARY_API_KEY", "").strip(),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET", "").strip(),
+    secure=True
+)
 app.config["ADMIN_PASSWORD"] = os.environ.get("ADMIN_PASSWORD")
 app.secret_key = os.environ.get(
     "SECRET_KEY",
