@@ -2106,7 +2106,8 @@ def api_material_details(material_id):
             materials.image_urls,
             users.business_name,
             users.location,
-            users.verification_status
+            users.verification_status,
+            materials.user_id
         FROM materials
         JOIN users ON materials.user_id = users.id
         WHERE materials.id = ?
@@ -2137,7 +2138,8 @@ def api_material_details(material_id):
             "images": images,
             "business_name": material[9],
             "business_location": material[10],
-            "verification_status": material[11]
+            "verification_status": material[11],
+            "supplier_id": material[12]
         }
     }), 200
 
