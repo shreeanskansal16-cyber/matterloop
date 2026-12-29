@@ -1609,10 +1609,23 @@ def api_materials():
     cursor = conn.cursor()
 
     cursor.execute("""
-        SELECT id, material_name, category, quantity, unit,
-               location, price, description, image_urls
+        SELECT
+            materials.id,
+            materials.material_name,
+            materials.category,
+            materials.quantity,
+            materials.unit,
+            materials.location,
+            materials.price,
+            materials.description,
+            materials.image_urls,
+            materials.user_id,
+            users.business_name,
+            users.location,
+            users.verification_status
         FROM materials
-        ORDER BY id DESC
+        JOIN users ON materials.user_id = users.id
+        ORDER BY materials.id DESC
     """)
 
     materials = cursor.fetchall()
@@ -1627,6 +1640,69 @@ def api_materials():
             images = []
 
         result.append({
+    "id": material[0],
+    "material_name": material[1],
+    "category": material[2],
+    "quantity": material[3],
+    "unit": material[4],
+    "location": material[5],
+    "price": material[6],
+    "description": material[7],
+    "images": images,
+    "supplier_id": material[9],
+    "business_name": material[10],
+    "business_location": material[11],
+    "verification_status": material[12]
+})
+
+    return jsonify({
+        "status": "success",
+        "materials": result
+    }), 200
+
+
+@app.route("/api/businesses/<int:business_id>", methods=["GET"])
+def api_business_details(business_id):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    # Get public business information
+    cursor.execute("""
+        SELECT id, business_name, location, verification_status
+        FROM users
+        WHERE id = ?
+    """, (business_id,))
+
+    business = cursor.fetchone()
+
+    if not business:
+        conn.close()
+        return jsonify({
+            "status": "error",
+            "message": "Business not found"
+        }), 404
+
+    # Get all materials listed by this business
+    cursor.execute("""
+        SELECT id, material_name, category, quantity, unit,
+               location, price, description, image_urls
+        FROM materials
+        WHERE user_id = ?
+        ORDER BY id DESC
+    """, (business_id,))
+
+    materials = cursor.fetchall()
+    conn.close()
+
+    material_list = []
+
+    for material in materials:
+        try:
+            images = json.loads(material[8]) if material[8] else []
+        except (json.JSONDecodeError, TypeError):
+            images = []
+
+        material_list.append({
             "id": material[0],
             "material_name": material[1],
             "category": material[2],
@@ -1640,9 +1716,14 @@ def api_materials():
 
     return jsonify({
         "status": "success",
-        "materials": result
+        "business": {
+            "id": business[0],
+            "business_name": business[1],
+            "location": business[2],
+            "verification_status": business[3]
+        },
+        "materials": material_list
     }), 200
-
 
 @app.route("/api/materials", methods=["POST"])
 def api_create_material():
