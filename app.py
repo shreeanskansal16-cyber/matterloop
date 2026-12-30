@@ -2226,6 +2226,7 @@ def api_delete_requirement(requirement_id):
 
     return jsonify({"status": "success", "message": "Requirement deleted"})
 
+
 @app.route("/api/materials/<int:material_id>", methods=["GET"])
 def api_material_details(material_id):
     conn = get_db_connection()
@@ -2277,10 +2278,13 @@ def api_material_details(material_id):
             "price": material[6],
             "description": material[7],
             "images": images,
-            "business_name": material[9],
-            "business_location": material[10],
-            "verification_status": material[11],
-            "supplier_id": material[12]
+            "composition": material[9],
+            "condition": material[10],
+            "physical_form": material[11],
+            "business_name": material[12],
+            "business_location": material[13],
+            "verification_status": material[14],
+            "supplier_id": material[15]
         }
     }), 200
 
