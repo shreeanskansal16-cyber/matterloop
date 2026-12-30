@@ -1677,6 +1677,8 @@ def api_materials():
 
     result = []
 
+    
+
     for material in materials:
         try:
             images = json.loads(material[8]) if material[8] else []
@@ -1684,7 +1686,6 @@ def api_materials():
             images = []
 
         result.append({
-            result.append({
             "id": material[0],
             "material_name": material[1],
             "category": material[2],
@@ -1702,13 +1703,11 @@ def api_materials():
             "business_location": material[14],
             "verification_status": material[15]
         })
-})
 
     return jsonify({
         "status": "success",
         "materials": result
     }), 200
-
 
 @app.route("/api/businesses/<int:business_id>", methods=["GET"])
 def api_business_details(business_id):
@@ -2266,7 +2265,7 @@ def api_material_details(material_id):
     except (json.JSONDecodeError, TypeError):
         images = []
 
-        return jsonify({
+    return jsonify({
         "status": "success",
         "material": {
             "id": material[0],
@@ -2278,13 +2277,10 @@ def api_material_details(material_id):
             "price": material[6],
             "description": material[7],
             "images": images,
-            "composition": material[9],
-            "condition": material[10],
-            "physical_form": material[11],
-            "business_name": material[12],
-            "business_location": material[13],
-            "verification_status": material[14],
-            "supplier_id": material[15]
+            "business_name": material[9],
+            "business_location": material[10],
+            "verification_status": material[11],
+            "supplier_id": material[12]
         }
     }), 200
 
