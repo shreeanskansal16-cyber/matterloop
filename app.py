@@ -117,7 +117,35 @@ def create_database():
                 image_urls TEXT
             )
         """)
+        cursor.execute("""
+            ALTER TABLE materials
+            ADD COLUMN IF NOT EXISTS composition TEXT
+        """)
 
+        cursor.execute("""
+            ALTER TABLE materials
+            ADD COLUMN IF NOT EXISTS condition TEXT
+        """)
+
+        cursor.execute("""
+            ALTER TABLE materials
+            ADD COLUMN IF NOT EXISTS physical_form TEXT
+        """)
+
+        cursor.execute("""
+            ALTER TABLE materials
+            ADD COLUMN IF NOT EXISTS reuse_applications TEXT
+        """)
+
+        cursor.execute("""
+            ALTER TABLE materials
+            ADD COLUMN IF NOT EXISTS suitable_industries TEXT
+        """)
+
+        cursor.execute("""
+            ALTER TABLE materials
+            ADD COLUMN IF NOT EXISTS processing_required TEXT
+        """)
         cursor.execute("""
             ALTER TABLE materials
             ADD COLUMN IF NOT EXISTS image_urls TEXT
@@ -254,7 +282,20 @@ def create_database():
 
         if "user_id" not in columns:
             cursor.execute("ALTER TABLE materials ADD COLUMN user_id INTEGER")
+        new_material_columns = {
+            "composition": "TEXT",
+            "condition": "TEXT",
+            "physical_form": "TEXT",
+            "reuse_applications": "TEXT",
+            "suitable_industries": "TEXT",
+            "processing_required": "TEXT"
+        }
 
+        for column_name, column_type in new_material_columns.items():
+            if column_name not in columns:
+                cursor.execute(
+                    f"ALTER TABLE materials ADD COLUMN {column_name} {column_type}"
+                )
         cursor.execute("PRAGMA table_info(requirements)")
         columns = [column[1] for column in cursor.fetchall()]
 
@@ -1619,6 +1660,9 @@ def api_materials():
             materials.price,
             materials.description,
             materials.image_urls,
+            materials.composition,
+            materials.condition,
+            materials.physical_form,
             materials.user_id,
             users.business_name,
             users.location,
@@ -1640,19 +1684,24 @@ def api_materials():
             images = []
 
         result.append({
-    "id": material[0],
-    "material_name": material[1],
-    "category": material[2],
-    "quantity": material[3],
-    "unit": material[4],
-    "location": material[5],
-    "price": material[6],
-    "description": material[7],
-    "images": images,
-    "supplier_id": material[9],
-    "business_name": material[10],
-    "business_location": material[11],
-    "verification_status": material[12]
+            result.append({
+            "id": material[0],
+            "material_name": material[1],
+            "category": material[2],
+            "quantity": material[3],
+            "unit": material[4],
+            "location": material[5],
+            "price": material[6],
+            "description": material[7],
+            "images": images,
+            "composition": material[9],
+            "condition": material[10],
+            "physical_form": material[11],
+            "supplier_id": material[12],
+            "business_name": material[13],
+            "business_location": material[14],
+            "verification_status": material[15]
+        })
 })
 
     return jsonify({
@@ -1746,6 +1795,12 @@ def api_create_material():
     location = request.form.get("location", "").strip()
     price = request.form.get("price", "0")
     description = request.form.get("description", "").strip()
+    composition = request.form.get("composition", "").strip()
+    condition = request.form.get("condition", "").strip()
+    physical_form = request.form.get("physical_form", "").strip()    
+    reuse_applications = request.form.get("reuse_applications", "").strip()
+    suitable_industries = request.form.get("suitable_industries", "").strip()
+    processing_required = request.form.get("processing_required", "").strip()
 
     if not all([material_name, category, quantity, unit, location]):
         return jsonify({"error": "Please fill all required fields"}), 400
@@ -1803,22 +1858,25 @@ def api_create_material():
         cursor = conn.cursor()
 
         cursor.execute("""
-            INSERT INTO materials
-            (user_id, material_name, category, quantity, unit,
-             location, price, description, image_urls)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, (
-            user_id,
-            material_name,
-            category,
-            quantity,
-            unit,
-            location,
-            price,
-            description,
-            json.dumps(image_urls)
-        ))
-
+    INSERT INTO materials
+    (user_id, material_name, category, quantity, unit,
+     location, price, description, image_urls,
+     composition, condition, physical_form)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+""", (
+    user_id,
+    material_name,
+    category,
+    quantity,
+    unit,
+    location,
+    price,
+    description,
+    json.dumps(image_urls),
+    composition,
+    condition,
+    physical_form
+))
         conn.commit()
         conn.close()
 
@@ -2185,6 +2243,9 @@ def api_material_details(material_id):
             materials.price,
             materials.description,
             materials.image_urls,
+            materials.composition,
+            materials.condition,
+            materials.physical_form,
             users.business_name,
             users.location,
             users.verification_status,
@@ -2205,7 +2266,7 @@ def api_material_details(material_id):
     except (json.JSONDecodeError, TypeError):
         images = []
 
-    return jsonify({
+        return jsonify({
         "status": "success",
         "material": {
             "id": material[0],
@@ -2217,10 +2278,13 @@ def api_material_details(material_id):
             "price": material[6],
             "description": material[7],
             "images": images,
-            "business_name": material[9],
-            "business_location": material[10],
-            "verification_status": material[11],
-            "supplier_id": material[12]
+            "composition": material[9],
+            "condition": material[10],
+            "physical_form": material[11],
+            "business_name": material[12],
+            "business_location": material[13],
+            "verification_status": material[14],
+            "supplier_id": material[15]
         }
     }), 200
 
